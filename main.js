@@ -242,13 +242,11 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
   if (rsvpForm) {
     const rsvpBtn = $('#rsvp-btn');
     const rsvpStatus = $('#rsvp-status');
-    const speakNote = $('[data-speak-note]', rsvpForm);
     const choice = () => (rsvpForm.querySelector('input[name="response"]:checked') || {}).value || 'speak';
     const BTN_TEXT = { speak: 'Count me in', attend: 'Count me in', informed: 'Keep me informed' };
 
     function syncChoice() {
       const c = choice();
-      speakNote.hidden = c !== 'speak';
       rsvpBtn.textContent = BTN_TEXT[c];
     }
     rsvpForm.addEventListener('change', (e) => { if (e.target.name === 'response') syncChoice(); });
