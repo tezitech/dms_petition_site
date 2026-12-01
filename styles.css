@@ -587,14 +587,14 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   padding: 24px 20px; box-shadow: var(--shadow); text-align: center;
 }
-.share-qr img { width: 200px; height: 200px; margin: 0 auto; }
+.share-qr img { width: 200px; height: auto; margin: 0 auto; }
 .share-body h2 { margin-bottom: .3em; }
 .share-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 @media (min-width: 600px) {
   .share-box { grid-template-columns: auto 1fr; text-align: left; padding: 28px 32px; }
   .share-actions { flex-direction: row; flex-wrap: wrap; }
 }
-.thanks-qr { width: 180px; height: 180px; margin: 8px auto 4px; }
+.thanks-qr { width: 180px; height: auto; margin: 8px auto 4px; }
 
 /* Full-screen QR code */
 .qr-dialog {
@@ -632,3 +632,64 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 /* PTA logo in the header */
 .brand img { width: 40px; height: 40px; border-radius: 50%; flex: 0 0 auto; }
 @media (max-width: 400px) { .brand img { width: 34px; height: 34px; } }
+
+/* ---------- Board meeting invite (top of page) ---------- */
+.meeting {
+  background:
+    radial-gradient(900px 380px at 90% -10%, rgba(255, 255, 255, .12), transparent 60%),
+    linear-gradient(160deg, var(--blue-800), var(--blue-900));
+  color: #ffffff;
+}
+.meeting-inner { display: grid; gap: 28px; padding-top: 28px; padding-bottom: 36px; }
+@media (min-width: 960px) {
+  .meeting-inner { grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: start; padding-top: 56px; padding-bottom: 64px; }
+}
+.meeting-logo { width: 64px; height: 64px; border-radius: 50%; background: #fff; display: block; margin-bottom: 14px; }
+.meeting-kicker {
+  display: inline-block; margin: 0 0 .6em; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.meeting h1 { color: #ffffff; font-size: clamp(1.9rem, 6.4vw, 3rem); margin-bottom: .35em; }
+.meeting-lede { font-size: 1.15rem; color: #e4e8fa; max-width: 36em; margin: 0 0 20px; }
+.meeting a:not(.btn) { color: #ffffff; }
+.meeting-facts { margin: 0 0 18px; display: grid; gap: 10px; }
+.meeting-fact {
+  display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: baseline;
+  background: rgba(255, 255, 255, .09); border: 1px solid rgba(255, 255, 255, .18); border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.meeting-fact dt { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #c3cbef; }
+.meeting-fact dd { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+.meeting-fact strong { font-size: 1.12rem; }
+.meeting-fact--shirt { background: #ffffff; color: var(--blue-900); border-color: #ffffff; }
+.meeting-fact--shirt dt { color: var(--blue-700); }
+.meeting-link { margin: 0; color: #e4e8fa; font-size: 1rem; }
+.meeting-link a { font-weight: 700; }
+
+.rsvp-card {
+  background: #ffffff; color: var(--ink); border-radius: var(--radius);
+  padding: 22px 18px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+}
+@media (min-width: 600px) { .rsvp-card { padding: 28px 28px; } }
+.rsvp-card a:not(.btn) { color: var(--blue-800); }
+.rsvp-title { font-size: 1.6rem; margin: 0 0 14px; }
+.rsvp-choices { display: grid; gap: 8px; margin-bottom: 18px; }
+.rsvp-choices > .rsvp-choice {
+  display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  border: 2px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--paper-50);
+}
+.rsvp-choice:has(input:checked) { border-color: var(--blue-800); background: var(--blue-50); }
+.rsvp-choice input { flex: 0 0 auto; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--blue-800); }
+.rsvp-choice strong { display: block; color: var(--blue-900); font-size: 1.02rem; }
+.rsvp-choice small { display: block; color: var(--ink-soft); font-size: .92rem; }
+.rsvp-speak-note {
+  font-size: .95rem; background: var(--accent-100); border-left: 4px solid var(--accent-500);
+  border-radius: var(--radius-sm); padding: 10px 12px; margin: 0 0 14px;
+}
+.rsvp-privacy { font-size: .88rem; color: var(--ink-soft); margin: 14px 0 0; }
+.rsvp-thanks { text-align: center; }
+.rsvp-thanks:focus { outline: none; }
+.rsvp-thanks h2 { font-size: 1.6rem; margin: 0 0 .4em; }
+.rsvp-thanks ul { text-align: left; padding-left: 1.2em; margin: 0 0 16px; }
+.rsvp-thanks li { margin-bottom: .5em; }
+.rsvp-thanks .btn { margin-top: 4px; }
+.hero-title { font-size: clamp(1.75rem, 5.5vw, 2.8rem); }

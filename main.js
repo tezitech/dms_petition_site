@@ -19,6 +19,10 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const scriptReady = /^https:\/\/script\.google(usercontent)?\.com\//.test(SCRIPT_URL);
 
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   /* ---------- Mobile nav ---------- */
   const navToggle = $('.nav-toggle');
   const nav = $('#site-nav');
@@ -51,13 +55,16 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
     $$('main section[id]').forEach((s) => sectionObserver.observe(s));
   }
 
-  /* ---------- Hide sticky mobile CTA while the petition is on screen ---------- */
+  /* ---------- Hide sticky mobile CTA while a form (meeting sign-up or petition) is on screen ---------- */
   const mobileCta = $('#mobile-cta');
-  const signSection = $('#sign-section');
-  if (mobileCta && signSection && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      mobileCta.classList.toggle('is-hidden', entry.isIntersecting);
-    }, { threshold: 0.05 }).observe(signSection);
+  const ctaTargets = [$('#top'), $('#sign-section')].filter(Boolean);
+  if (mobileCta && ctaTargets.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => (en.isIntersecting ? visible.add(en.target) : visible.delete(en.target)));
+      mobileCta.classList.toggle('is-hidden', visible.size > 0);
+    }, { threshold: 0.05 });
+    ctaTargets.forEach((t) => io.observe(t));
   }
 
   /* ---------- Upgrades: collapsed on phones, open on larger screens ---------- */
@@ -168,14 +175,14 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
   const siteOrigin = canonical && /^https?:\/\/(?!YOUR-DOMAIN)/.test(canonical.href)
     ? new URL(canonical.href).origin
     : location.origin;
-  const shareUrl = `${siteOrigin}/#sign`;
+  const shareUrl = `${siteOrigin}/`;
   $$('[data-site-host]').forEach((el) => { el.textContent = new URL(siteOrigin).host; });
 
   async function shareLink(btn) {
     const scope = btn.closest('[data-share-scope]');
     const msg = scope && $('[data-share-msg]', scope);
     const say = (t) => { if (msg) msg.textContent = t; };
-    const data = { title: document.title, text: 'Ask Fort Worth ISD to pause the Daggett Montessori contract and plan it right for a K-8 Montessori. Sign the petition.', url: shareUrl };
+    const data = { title: document.title, text: 'Join Daggett Montessori families at the Fort Worth ISD board meeting on Tue, Dec 8 at 5 PM, and sign the petition to plan our school right.', url: shareUrl };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(shareUrl);
@@ -214,6 +221,148 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
     const qrBtn = e.target.closest('[data-qr-open]');
     if (qrBtn) openQr(qrBtn);
   });
+
+  /* ---------- Board meeting RSVP (top of page) ---------- */
+  const MEETING = {
+    label: 'FWISD Board Meeting, Dec 8, 2026',
+    calendar: 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent('FWISD Board Meeting: speak up for Daggett Montessori (wear your DMS shirt!)') +
+      '&dates=20261208T230000Z/20261209T020000Z' +
+      '&location=' + encodeURIComponent('Fort Worth ISD Service Center, 7060 Camp Bowie Blvd, Fort Worth, TX 76116') +
+      '&details=' + encodeURIComponent('Wear your DMS shirt! To speak, sign up with FWISD: call 817-814-1920 before 4:00 PM, or in person by 5:20 PM. https://dmsdoneright.vercel.app/'),
+  };
+  const RESPONSES = {
+    speak: 'Willing to speak',
+    attend: 'Will attend (not speaking)',
+    informed: "Can't attend, keep me informed",
+  };
+  const pageLoadedAt = Date.now();
+  const rsvpForm = $('#rsvp-form');
+
+  if (rsvpForm) {
+    const rsvpBtn = $('#rsvp-btn');
+    const rsvpStatus = $('#rsvp-status');
+    const speakNote = $('[data-speak-note]', rsvpForm);
+    const choice = () => (rsvpForm.querySelector('input[name="response"]:checked') || {}).value || 'speak';
+    const BTN_TEXT = { speak: 'Count me in', attend: 'Count me in', informed: 'Keep me informed' };
+
+    function syncChoice() {
+      const c = choice();
+      speakNote.hidden = c !== 'speak';
+      rsvpBtn.textContent = BTN_TEXT[c];
+    }
+    rsvpForm.addEventListener('change', (e) => { if (e.target.name === 'response') syncChoice(); });
+    syncChoice();
+
+    const rsvpError = (input, msg) => {
+      const err = $(`#${input.id}-err`);
+      if (msg) { input.setAttribute('aria-invalid', 'true'); err.textContent = msg; err.hidden = false; }
+      else { input.removeAttribute('aria-invalid'); err.textContent = ''; err.hidden = true; }
+      return msg;
+    };
+    rsvpForm.addEventListener('input', (e) => {
+      if (e.target.getAttribute('aria-invalid') === 'true') rsvpError(e.target, '');
+    });
+
+    function rsvpThanks(name, c) {
+      const first = name.split(/\s+/)[0] || '';
+      const hi = `Thank you${first ? ', ' + escapeHtml(first) : ''}!`;
+      let body;
+      if (c === 'informed') {
+        body = `
+          <p>We'll keep you posted on the board meeting and the renovation.</p>
+          <ul>
+            <li>You can still send the board a written comment: email <a href="mailto:boardmeetings-publiccomment@fwisd.org">boardmeetings-publiccomment@fwisd.org</a> by 12:00 PM on Tuesday, Dec 8.</li>
+          </ul>
+          <p><strong>One more step:</strong> add your name to the petition. We've filled in your name and email for you.</p>
+          <a class="btn btn-primary btn-lg btn-block" href="#sign">Sign the Petition</a>`;
+      } else {
+        const speakStep = c === 'speak'
+          ? '<li><strong>Sign up with the district to speak:</strong> call <a href="tel:+18178141920">817-814-1920</a> before 4:00 PM on Dec 8, or sign up in person at the meeting by 5:20 PM.</li>'
+          : '';
+        body = `
+          <p>See you <strong>Tuesday, December 8, at 5:00 PM</strong>, Fort Worth ISD Service Center, 7060 Camp Bowie Blvd.</p>
+          <ul>
+            ${speakStep}
+            <li><strong>Wear your DMS shirt!</strong></li>
+            <li>Bring a friend. Every seat we fill counts.</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="${MEETING.calendar}" target="_blank" rel="noopener">Add to my calendar</a>
+          <a class="btn btn-ghost btn-block" href="#sign">Also sign the petition</a>`;
+      }
+      const wrap = document.createElement('div');
+      wrap.className = 'rsvp-thanks';
+      wrap.tabIndex = -1;
+      wrap.setAttribute('role', 'status');
+      wrap.innerHTML = `<div class="thanks-icon" aria-hidden="true">&#10003;</div><h2>${hi}</h2>${body}`;
+      rsvpForm.replaceWith(wrap);
+      wrap.focus();
+    }
+
+    // Option 3 leads to the petition: carry the name and email over and check "Send me updates".
+    function prefillPetition(name, email) {
+      const parts = name.trim().split(/\s+/);
+      const set = (id, v) => { const el = $(`#${id}`); if (el && !el.value) el.value = v; };
+      set('firstName', parts.shift() || '');
+      set('lastName', parts.join(' '));
+      set('email', email);
+      const updates = $('#updates');
+      if (updates) updates.checked = true;
+    }
+
+    rsvpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (rsvpBtn.disabled) return;
+      rsvpStatus.hidden = true;
+
+      const nameEl = $('#rsvpName');
+      const emailEl = $('#rsvpEmail');
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const bad = [
+        rsvpError(nameEl, name ? '' : 'Please enter your name.') && nameEl,
+        rsvpError(emailEl, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Please enter a valid email address.') && emailEl,
+      ].find(Boolean);
+      if (bad) { bad.focus(); return; }
+
+      const c = choice();
+      if (c === 'informed') prefillPetition(name, email);
+
+      // Honeypot or an instant (<3s) submit: pretend it worked, send nothing.
+      if ($('#rsvpWebsite').value.trim() || Date.now() - pageLoadedAt < 3000) { rsvpThanks(name, c); return; }
+
+      if (!scriptReady) {
+        rsvpStatus.textContent = "The sign-up isn't connected yet (SCRIPT_URL is not set in main.js).";
+        rsvpStatus.classList.add('is-error');
+        rsvpStatus.hidden = false;
+        return;
+      }
+
+      const payload = new URLSearchParams({
+        form: 'rsvp', name, email, response: RESPONSES[c], meeting: MEETING.label, website: '',
+      });
+      const label = rsvpBtn.textContent;
+      rsvpBtn.disabled = true;
+      rsvpBtn.textContent = 'Sending…';
+      try {
+        // Same no-cors POST as the petition (Apps Script sends no CORS headers on the redirect).
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: payload.toString(),
+        });
+        rsvpThanks(name, c);
+      } catch (err) {
+        rsvpBtn.disabled = false;
+        rsvpBtn.textContent = label;
+        rsvpStatus.innerHTML = `Sorry, that didn't go through. Please check your connection and try again, or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
+        rsvpStatus.classList.add('is-error');
+        rsvpStatus.hidden = false;
+        rsvpStatus.focus();
+      }
+    });
+  }
 
   /* ---------- Petition form ---------- */
   const form = $('#petition-form');
@@ -297,8 +446,8 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
     wrap.innerHTML = `
       <div class="thanks-icon" aria-hidden="true">&#10003;</div>
       <h3>Thank you${firstName ? ', ' + escapeHtml(firstName) : ''}!</h3>
-      <p>Your name has been added. Now hand your phone to a neighbor: they can scan this code to sign too.</p>
-      <img class="thanks-qr" src="public/qr-sign.svg" width="180" height="180" alt="QR code that opens the petition sign-up form.">
+      <p>Your name has been added. Now hand your phone to a neighbor: they can scan this code to join us too.</p>
+      <img class="thanks-qr" src="public/qr-sign.svg" width="180" height="195" alt="QR code that opens dmsdoneright.vercel.app.">
       <div class="thanks-actions">
         <button type="button" class="btn btn-primary" data-qr-open>Show full screen</button>
         <button type="button" class="btn btn-ghost" data-share>Share link</button>
@@ -309,10 +458,6 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
     wrap.focus();
 
     if (signatureCount !== null) { signatureCount += 1; renderCount(); }
-  }
-
-  function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
   const failMessage = () =>

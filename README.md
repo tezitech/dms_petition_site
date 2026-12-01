@@ -9,13 +9,19 @@ main.js             Behavior + CONFIG (SCRIPT_URL, CONTACT_EMAIL at the top)
 flyer.html          Printable 8.5x11 flyer with the QR code
 apps-script/Code.gs Google Apps Script that stores signatures in your Sheet
 scripts/make-qr.js  Generates the QR code and sets your domain in the meta tags
-public/             QR code output (qr-sign.png, qr-sign.svg)
+public/             QR code output (qr-sign.png and qr-sign.svg with the web address underneath; qr-plain.svg for the flyer)
 images/             site-plan(-full).jpg (Sheet AS1.1), phasing-plan(-full).jpg (Sheet G1.2), og-image.jpg, coalition-banner.jpg, dmsicon.jpg (PTA logo) + favicon/apple-touch-icon/header sizes made from it
 vercel.json         Tells Vercel to serve the repo root as-is (see note below)
 .vercelignore       Keeps scripts/, apps-script/, etc. out of the deployment
 ```
 
 ---
+
+## Board meeting sign-up
+
+The top of the page invites people to the Fort Worth ISD board meeting (Tue, Dec 8, 2026, 5:00 PM). Its quick form (name, email, and one of: willing to speak / will attend / can't attend, keep me informed) posts to the same Apps Script with `form=rsvp`, which writes to the **Board Meeting RSVPs** tab (created automatically). "Keep me informed" also pre-fills the petition with the person's name and email and checks "Send me updates".
+
+For the next meeting, edit the `#top` section in `index.html` and the `MEETING` object in `main.js` (label and calendar link).
 
 ## 1. Preview locally
 
@@ -38,7 +44,7 @@ Test the direct link: open `http://localhost:3000/#sign`. The page should land o
 1. Go to [sheets.google.com](https://sheets.google.com) and create a blank spreadsheet. Name it something like *Daggett Petition Signatures*. Keep it private. Don't share it publicly.
 2. In the Sheet, open **Extensions → Apps Script**.
 3. Delete the sample code in `Code.gs`, paste the full contents of [`apps-script/Code.gs`](apps-script/Code.gs), and click **Save**.
-4. *(Optional but recommended)* Select the `setup` function in the toolbar dropdown and click **Run**. This creates the `Signatures` tab with headers and walks you through the Google permission prompt. If you see "Google hasn't verified this app", click **Advanced → Go to (project name)**. It's your own script.
+4. *(Optional but recommended)* Select the `setup` function in the toolbar dropdown and click **Run**. This creates the `Signatures` and `Board Meeting RSVPs` tabs with headers and walks you through the Google permission prompt. If you see "Google hasn't verified this app", click **Advanced → Go to (project name)**. It's your own script.
 5. Click **Deploy → New deployment**.
    - Click the gear icon next to *Select type* and choose **Web app**.
    - **Description:** `Petition v1`
@@ -109,7 +115,7 @@ npm run qr -- https://your-domain.org
 
 This will:
 
-- write `public/qr-sign.png` (1200×1200) and `public/qr-sign.svg`, both pointing to `https://your-domain.org/#sign`
+- write `public/qr-sign.png` (1200 px wide) and `public/qr-sign.svg`, with the web address printed under the code, plus `public/qr-plain.svg` (code only, for the flyer). All point to `https://your-domain.org/`
 - update `index.html` (canonical, `og:url`, `og:image`, `twitter:image`) to use your domain
 - update the URL printed on `flyer.html`
 

@@ -8,11 +8,18 @@
  *      Who has access: Anyone
  *  - Copy the web-app URL into SCRIPT_URL in main.js.
  *
- * doPost(e) appends one row per signature and returns {ok:true}.
+ * doPost(e) appends one row per signature (tab "Signatures") and returns {ok:true}.
+ *           Board meeting sign-ups (form=rsvp) go to the tab "Board Meeting RSVPs".
  * doGet(e)  returns {count: N} only. It never returns names, emails, or addresses.
  */
 
 var SHEET_NAME = 'Signatures';
+var RSVP_SHEET_NAME = 'Board Meeting RSVPs';
+
+var RSVP_HEADERS = ['Timestamp', 'Name', 'Email', 'Response', 'Meeting'];
+
+// Only these answers are accepted from the board meeting form.
+var RSVP_RESPONSES = ['Willing to speak', 'Will attend (not speaking)', "Can't attend, keep me informed"];
 
 var HEADERS = [
   'Timestamp',
@@ -45,6 +52,10 @@ function doPost(e) {
   // Honeypot: real people never fill this in. Pretend success so bots move on.
   if (p.website) {
     return json_({ ok: true });
+  }
+
+  if (p.form === 'rsvp') {
+    return rsvp_(p);
   }
 
   var firstName = clean_(p.firstName, LIMITS.firstName);
@@ -93,18 +104,47 @@ function doGet(e) {
   return json_({ count: count });
 }
 
+/* ---------- board meeting RSVPs ---------- */
+
+function rsvp_(p) {
+  var name = clean_(p.name, 120);
+  var email = clean_(p.email, 120);
+  var response = String(p.response || '');
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || RSVP_RESPONSES.indexOf(response) === -1) {
+    return json_({ ok: false, error: 'missing_required_fields' });
+  }
+  var lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    getSheet_(RSVP_SHEET_NAME, RSVP_HEADERS).appendRow([
+      new Date(),
+      name,
+      email,
+      response,
+      clean_(p.meeting, 80),
+    ]);
+  } catch (err) {
+    return json_({ ok: false, error: 'server_busy' });
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
 /* ---------- helpers ---------- */
 
-function getSheet_() {
+function getSheet_(name, headers) {
+  name = name || SHEET_NAME;
+  headers = headers || HEADERS;
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = ss.getSheetByName(SHEET_NAME);
+  var sheet = ss.getSheetByName(name);
   if (!sheet) {
-    sheet = ss.insertSheet(SHEET_NAME);
+    sheet = ss.insertSheet(name);
   }
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
+    sheet.appendRow(headers);
     sheet.setFrozenRows(1);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
   }
   return sheet;
 }
@@ -124,8 +164,9 @@ function json_(obj) {
 
 /**
  * Optional: run this once from the Apps Script editor (select "setup" > Run) to create the
- * "Signatures" sheet with headers and grant permissions before deploying.
+ * "Signatures" and "Board Meeting RSVPs" tabs with headers and grant permissions before deploying.
  */
 function setup() {
   getSheet_();
+  getSheet_(RSVP_SHEET_NAME, RSVP_HEADERS);
 }

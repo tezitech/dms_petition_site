@@ -9,20 +9,20 @@
   <meta name="theme-color" content="#1f2f9c">
 
   <!-- Canonical + social URLs. `npm run qr -- https://your-domain` rewrites these automatically. -->
-  <link rel="canonical" href="https://dmspetitionsite.vercel.app/">
+  <link rel="canonical" href="https://dmsdoneright.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Build Daggett Montessori Right">
-  <meta property="og:url" content="https://dmspetitionsite.vercel.app/">
+  <meta property="og:url" content="https://dmsdoneright.vercel.app/">
   <meta property="og:title" content="Build Daggett Montessori Right">
-  <meta property="og:description" content="The renovation plan for Daggett Montessori wasn't designed for a K-8 Montessori program. Ask Fort Worth ISD to pause the contract and plan it right, with families and teachers. Sign the petition.">
-  <meta property="og:image" content="https://dmspetitionsite.vercel.app/images/og-image.jpg">
+  <meta property="og:description" content="Join Daggett Montessori families at the Fort Worth ISD board meeting, Tue, Dec 8 at 5 PM. Speak up, fill the room, and wear your DMS shirt. Then sign the petition to plan our school right.">
+  <meta property="og:image" content="https://dmsdoneright.vercel.app/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Build Daggett Montessori Right: pause the contract, plan it right. Sign the petition.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Build Daggett Montessori Right">
   <meta name="twitter:description" content="The Daggett Montessori renovation plan wasn't designed for a K-8 Montessori program. Ask FWISD to pause the contract and plan it right.">
-  <meta name="twitter:image" content="https://dmspetitionsite.vercel.app/images/og-image.jpg">
+  <meta name="twitter:image" content="https://dmsdoneright.vercel.app/images/og-image.jpg">
 
   <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="images/favicon-48.png" sizes="48x48" type="image/png">
@@ -45,6 +45,7 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Page sections">
         <ul>
+          <li><a href="#top">Dec 8 Meeting</a></li>
           <li><a href="#project">The Project</a></li>
           <li><a href="#concerns">The Problem</a></li>
           <li><a href="#plan">Plans</a></li>
@@ -57,14 +58,90 @@
   </header>
 
   <main id="main">
+    <!-- ============ BOARD MEETING INVITE (first thing visitors see) ============ -->
+    <!-- Meeting details verified 11/30/2026 at fwisd.org/board/board-meetings. Update or remove after Dec 8, 2026. -->
+    <section class="meeting" id="top" aria-labelledby="meeting-title">
+      <div class="container meeting-inner">
+        <div class="meeting-info">
+          <img class="meeting-logo" src="images/pta-logo-96.png" width="72" height="72" alt="">
+          <p class="meeting-kicker">You're invited</p>
+          <h1 id="meeting-title">Speak up for Daggett Montessori at the Fort Worth ISD board meeting</h1>
+          <p class="meeting-lede">Speak to the Board of Managers, or come fill the room. Every person there shows the district that Daggett families care how this renovation is planned.</p>
+
+          <dl class="meeting-facts">
+            <div class="meeting-fact">
+              <dt>When</dt>
+              <dd><strong><time datetime="2026-12-08T17:00-06:00">Tuesday, December 8, 2026, 5:00 PM</time></strong></dd>
+            </div>
+            <div class="meeting-fact">
+              <dt>Where</dt>
+              <dd><strong>Fort Worth ISD Service Center</strong><br>7060 Camp Bowie Blvd, Fort Worth, TX 76116<br>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=7060+Camp+Bowie+Blvd%2C+Fort+Worth%2C+TX+76116" target="_blank" rel="noopener">Get directions</a></dd>
+            </div>
+            <div class="meeting-fact meeting-fact--shirt">
+              <dt>Wear</dt>
+              <dd><strong>Your DMS shirt!</strong> Let's show up together so the board sees Daggett Montessori in the room.</dd>
+            </div>
+          </dl>
+
+          <p class="meeting-link"><a href="https://www.fwisd.org/board/board-meetings" target="_blank" rel="noopener">FWISD Board Meetings page</a>: agenda (once posted), livestream, and public comment rules.</p>
+        </div>
+
+        <div class="rsvp-card">
+          <form class="rsvp-form" id="rsvp-form" novalidate>
+            <h2 class="rsvp-title">Will you join us?</h2>
+
+            <fieldset class="field rsvp-choices">
+              <legend class="sr-only">Choose one</legend>
+              <label class="rsvp-choice">
+                <input type="radio" name="response" value="speak" required checked>
+                <span><strong>I'm willing to speak</strong><small>Public comment at the meeting</small></span>
+              </label>
+              <label class="rsvp-choice">
+                <input type="radio" name="response" value="attend">
+                <span><strong>I'll be there, but won't speak</strong><small>Help fill the room</small></span>
+              </label>
+              <label class="rsvp-choice">
+                <input type="radio" name="response" value="informed">
+                <span><strong>I can't make it, but keep me informed</strong><small>Then add your name to the petition</small></span>
+              </label>
+            </fieldset>
+
+            <div class="field">
+              <label for="rsvpName">Name <span class="req" aria-hidden="true">*</span></label>
+              <input id="rsvpName" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="rsvpName-err">
+              <p class="field-error" id="rsvpName-err" hidden></p>
+            </div>
+            <div class="field">
+              <label for="rsvpEmail">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="rsvpEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" aria-describedby="rsvpEmail-err">
+              <p class="field-error" id="rsvpEmail-err" hidden></p>
+            </div>
+
+            <!-- Honeypot: hidden from people, bots tend to fill it in. Do not remove. -->
+            <div class="hp" aria-hidden="true">
+              <label for="rsvpWebsite">Leave this field empty</label>
+              <input id="rsvpWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <p class="rsvp-speak-note" data-speak-note>To speak, you also need to sign up with the district: call <a href="tel:+18178141920">817-814-1920</a> before 4:00 PM on Dec 8, or sign up in person at the meeting by 5:20 PM.</p>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit" id="rsvp-btn">Count me in</button>
+            <div class="form-status" id="rsvp-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+            <p class="rsvp-privacy">We use your email only to coordinate for this meeting and send Daggett Montessori updates. Organized by the Daggett Montessori PTA.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="container hero-inner">
         <img class="hero-banner" src="images/coalition-banner.jpg" width="1200" height="630" fetchpriority="high"
              alt="Daggett Montessori Community Coalition. Friends, families and neighbors of E.M. Daggett Montessori school organizing and advocating for the needs of the community and campus. Shown with a photo of a school building and the Daggett Montessori PTA logo.">
         <p class="eyebrow">Daggett Montessori (K-8) &middot; 1419 College Ave, Fort Worth</p>
         <!-- TODO: Confirm headline wording. -->
-        <h1 id="hero-title">Pause the contract. Plan Daggett Montessori right.</h1>
+        <h2 id="hero-title" class="hero-title">Pause the contract. Plan Daggett Montessori right.</h2>
         <p class="lede">
           Daggett Montessori, a K-8 school, used to have a 5.9-acre campus on W Jessamine St, with its own running track.
           It was moved to the former De Zavala Elementary campus on College Ave, a 4-acre site built for a K-5 school.
@@ -452,11 +529,11 @@
         <div class="share-box" data-share-scope>
           <div class="share-qr">
             <!-- Generated by `npm run qr`; updates automatically when the domain changes. -->
-            <img src="public/qr-sign.svg" width="200" height="200" loading="lazy" alt="QR code that opens the petition sign-up form.">
+            <img src="public/qr-sign.svg" width="200" height="216" loading="lazy" alt="QR code that opens dmsdoneright.vercel.app.">
           </div>
           <div class="share-body">
-            <h2 id="share-title">Share the Petition</h2>
-            <p>Show this code to a neighbor. Their phone camera will open the petition.</p>
+            <h2 id="share-title">Share This Page</h2>
+            <p>Show this code to a neighbor. Their phone camera will open this site, with the Dec 8 meeting sign-up and the petition.</p>
             <div class="share-actions">
               <button type="button" class="btn btn-primary" data-qr-open>Show full screen</button>
               <button type="button" class="btn btn-ghost" data-share>Share link</button>
@@ -480,7 +557,7 @@
           <li><a href="https://www.fwisdplanroom.com/projects/1261/specs/fwisd-tea-194-daggett-montessori-addreno">Project manual, Oct 14, 2026: Division 00 (CSP #27-015 advertisement, dates, budget) and Division 01 (phasing) (FWISD Plan Room)</a></li>
           <li><a href="https://www.fwisdplanroom.com/projects/1261/addenda/fwisd-tea-194-daggett-montessori-addreno">Addendum 1 (Nov 13, 2026) and Addendum 2 (Nov 20, 2026), including bidder questions and answers (FWISD Plan Room)</a></li>
           <li><a href="https://www.fwisd.org/">FWISD 2021 Bond program: project list and budgets</a></li>
-          <li><a href="https://www.fwisd.org/">FWISD Board of Managers meeting agendas</a></li>
+          <li><a href="https://www.fwisd.org/board/board-meetings">FWISD Board of Managers meetings: schedule, agendas, and public comment sign-up</a></li>
           <li><a href="https://www.fortworthtexas.gov/">City of Fort Worth zoning ordinance: off-site parking (500-ft limit)</a></li>
           <li><a href="https://www.openstreetmap.org/way/456133234">Old campus outline</a> and <a href="https://www.openstreetmap.org/way/456133242">new campus outline</a>, used to measure land and building areas (&copy; OpenStreetMap contributors)</li>
         </ul>
@@ -503,7 +580,7 @@
         </ol>
 
         <!-- TODO: Update this date whenever content changes (also in the footer). -->
-        <p class="last-updated">Last updated: <time datetime="2026-11-20">November 20, 2026</time></p>
+        <p class="last-updated">Last updated: <time datetime="2026-11-30">November 30, 2026</time></p>
       </div>
     </section>
   </main>
@@ -514,9 +591,9 @@
       <p>Contact: <a href="mailto:daggettmontessoripta@gmail.com">daggettmontessoripta@gmail.com</a></p>
       <p class="disclaimer">
         This is an independent community effort, not an official Fort Worth ISD site. Information comes from public FWISD
-        documents as of the last-updated date (<time datetime="2026-11-20">November 20, 2026</time>) and may change as the project moves forward.
+        documents as of the last-updated date (<time datetime="2026-11-30">November 30, 2026</time>) and may change as the project moves forward.
       </p>
-      <p><a href="#share">Share this petition</a> &middot; <a href="flyer.html">Printable flyer</a> &middot; <a href="#top">Back to top</a></p>
+      <p><a href="#share">Share this page</a> &middot; <a href="flyer.html">Printable flyer</a> &middot; <a href="#top">Back to top</a></p>
     </div>
   </footer>
 
@@ -528,9 +605,8 @@
   <!-- Full-screen QR code, for showing on a phone so someone else can scan it -->
   <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-dialog-title">
     <div class="qr-dialog-inner">
-      <p class="qr-dialog-title" id="qr-dialog-title">Scan to sign</p>
-      <img src="public/qr-sign.svg" alt="QR code that opens the petition sign-up form.">
-      <p class="qr-dialog-url" data-site-host></p>
+      <p class="qr-dialog-title" id="qr-dialog-title">Scan to join us</p>
+      <img src="public/qr-sign.svg" alt="QR code that opens dmsdoneright.vercel.app.">
       <p class="qr-dialog-tip">Tip: turn up your screen brightness.</p>
       <button type="button" class="btn btn-primary btn-lg" data-qr-close>Done</button>
     </div>
