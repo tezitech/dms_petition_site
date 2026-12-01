@@ -229,7 +229,7 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
       '&text=' + encodeURIComponent('FWISD Board Meeting: speak up for Daggett Montessori (wear your DMS shirt!)') +
       '&dates=20261208T230000Z/20261209T020000Z' +
       '&location=' + encodeURIComponent('Fort Worth ISD Service Center, 7060 Camp Bowie Blvd, Fort Worth, TX 76116') +
-      '&details=' + encodeURIComponent('Wear your DMS shirt! To speak, sign up with FWISD: call 817-814-1920 before 4:00 PM, or in person by 5:20 PM. https://dmsdoneright.vercel.app/'),
+      '&details=' + encodeURIComponent('Wear your DMS shirt! https://dmsdoneright.vercel.app/'),
   };
   const RESPONSES = {
     speak: 'Willing to speak',
@@ -275,13 +275,9 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
           <p><strong>One more step:</strong> add your name to the petition. We've filled in your name and email for you.</p>
           <a class="btn btn-primary btn-lg btn-block" href="#sign">Sign the Petition</a>`;
       } else {
-        const speakStep = c === 'speak'
-          ? '<li><strong>Sign up with the district to speak:</strong> call <a href="tel:+18178141920">817-814-1920</a> before 4:00 PM on Dec 8, or sign up in person at the meeting by 5:20 PM.</li>'
-          : '';
         body = `
           <p>See you <strong>Tuesday, December 8, at 5:00 PM</strong>, Fort Worth ISD Service Center, 7060 Camp Bowie Blvd.</p>
           <ul>
-            ${speakStep}
             <li><strong>Wear your DMS shirt!</strong></li>
             <li>Bring a friend. Every seat we fill counts.</li>
           </ul>
