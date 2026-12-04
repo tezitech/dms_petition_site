@@ -693,11 +693,3 @@ input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--
 .rsvp-thanks li { margin-bottom: .5em; }
 .rsvp-thanks .btn { margin-top: 4px; }
 .hero-title { font-size: clamp(1.75rem, 5.5vw, 2.8rem); }
-
-/* "Our programs are already out of room" cards */
-.subsection-title { margin-top: 40px; }
-.cards--programs { margin: 16px 0 36px; }
-.cards--programs .card h3 { margin-top: 0; }
-.card-list { margin: 0; padding-left: 1.15em; color: var(--ink-soft); }
-.card-list li { margin-bottom: .45em; }
-.card-list li:last-child { margin-bottom: 0; }
