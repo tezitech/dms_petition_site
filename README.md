@@ -19,7 +19,7 @@ vercel.json         Tells Vercel to serve the repo root as-is (see note below)
 
 ## Board meeting sign-up
 
-The top of the page invites people to the Fort Worth ISD board meeting (Tue, Dec 8, 2026, 5:00 PM). Its quick form (name, email, and one of: willing to speak / will attend / can't attend, keep me informed) posts to the same Apps Script with `form=rsvp`, which writes to the **Board Meeting RSVPs** tab (created automatically). "Keep me informed" also pre-fills the petition with the person's name and email and checks "Send me updates".
+The top of the page invites people to the Fort Worth ISD board meeting (Tue, Jan 12, 2027, 5:00 PM). Its quick form (name, email, and one of: willing to speak / will attend / can't attend, keep me informed) posts to the same Apps Script with `form=rsvp`, which writes to the **Board Meeting RSVPs** tab (created automatically). "Keep me informed" also pre-fills the petition with the person's name and email and checks "Send me updates".
 
 For the next meeting, edit the `#top` section in `index.html` and the `MEETING` object in `main.js` (label and calendar link).
 

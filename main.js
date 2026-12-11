@@ -182,7 +182,7 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
     const scope = btn.closest('[data-share-scope]');
     const msg = scope && $('[data-share-msg]', scope);
     const say = (t) => { if (msg) msg.textContent = t; };
-    const data = { title: document.title, text: 'Join Daggett Montessori families at the Fort Worth ISD board meeting on Tue, Dec 8 at 5 PM, and sign the petition to plan our school right.', url: shareUrl };
+    const data = { title: document.title, text: 'Join Daggett Montessori families at the Fort Worth ISD board meeting on Tue, Jan 12 at 5 PM, and sign the petition to plan our school right.', url: shareUrl };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(shareUrl);
@@ -224,10 +224,10 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
 
   /* ---------- Board meeting RSVP (top of page) ---------- */
   const MEETING = {
-    label: 'FWISD Board Meeting, Dec 8, 2026',
+    label: 'FWISD Board Meeting, Jan 12, 2027',
     calendar: 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent('FWISD Board Meeting: speak up for Daggett Montessori (wear your DMS shirt!)') +
-      '&dates=20261208T230000Z/20261209T020000Z' +
+      '&dates=20270112T230000Z/20270113T020000Z' +
       '&location=' + encodeURIComponent('Fort Worth ISD Service Center, 7060 Camp Bowie Blvd, Fort Worth, TX 76116') +
       '&details=' + encodeURIComponent('Wear your DMS shirt! https://dmsdoneright.vercel.app/'),
   };
@@ -270,13 +270,13 @@ const CONTACT_EMAIL = 'daggettmontessoripta@gmail.com';
         body = `
           <p>We'll keep you posted on the board meeting and the renovation.</p>
           <ul>
-            <li>You can still send the board a written comment: email <a href="mailto:boardmeetings-publiccomment@fwisd.org">boardmeetings-publiccomment@fwisd.org</a> by 12:00 PM on Tuesday, Dec 8.</li>
+            <li>You can still send the board a written comment: email <a href="mailto:boardmeetings-publiccomment@fwisd.org">boardmeetings-publiccomment@fwisd.org</a> by 12:00 PM on Tuesday, Jan 12.</li>
           </ul>
           <p><strong>One more step:</strong> add your name to the petition. We've filled in your name and email for you.</p>
           <a class="btn btn-primary btn-lg btn-block" href="#sign">Sign the Petition</a>`;
       } else {
         body = `
-          <p>See you <strong>Tuesday, December 8, at 5:00 PM</strong>, Fort Worth ISD Service Center, 7060 Camp Bowie Blvd.</p>
+          <p>See you <strong>Tuesday, January 12, at 5:00 PM</strong>, Fort Worth ISD Service Center, 7060 Camp Bowie Blvd.</p>
           <ul>
             <li><strong>Wear your DMS shirt!</strong></li>
             <li>Bring a friend. Every seat we fill counts.</li>
